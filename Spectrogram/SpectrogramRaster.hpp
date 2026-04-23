@@ -4,6 +4,7 @@
 #pragma once
 #include <Pothos/Config.hpp>
 #include <qwt_raster_data.h>
+#include <qwt_interval.h>
 #include <QList>
 #include <valarray>
 #include <mutex>
@@ -16,6 +17,18 @@ public:
         _isComplex(true)
     {
         this->setNumRows(1);
+    }
+
+    //! Qwt 6.2+ requires derived classes to implement interval()
+    QwtInterval interval(Qt::Axis axis) const override
+    {
+        return _intervals[axis];
+    }
+
+    //! Qwt 6.2+ removed setInterval from the base class
+    void setInterval(Qt::Axis axis, const QwtInterval &interval)
+    {
+        _intervals[axis] = interval;
     }
 
     //! translate a plot coordinate into a raster value
@@ -91,6 +104,9 @@ private:
         while (_data.size() > num) _data.pop_back();
         while (_data.size() < num) _data.push_front(_data.front());
     }
+
+    //per-axis intervals (Qt::XAxis, Qt::YAxis, Qt::ZAxis)
+    QwtInterval _intervals[3];
 
     //raster scale+adjustment factors
     float _yOff, _yScale, _xOff, _xScale;

@@ -10,6 +10,7 @@
 #include <QIcon>
 #include <QAbstractItemView>
 #include <qwt_color_map.h>
+#include <qwt_interval.h>
 #include "GeneratedColorMaps.hpp"
 
 /***********************************************************************

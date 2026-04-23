@@ -4,6 +4,8 @@
 #include "PothosPlotter.hpp"
 #include "PothosPlotPicker.hpp"
 #include <QList>
+#include <QPen>
+#include <QStack>
 #include <valarray>
 #include <qwt_legend_data.h>
 #include <qwt_plot_canvas.h>

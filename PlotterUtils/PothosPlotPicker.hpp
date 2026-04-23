@@ -4,6 +4,7 @@
 #pragma once
 #include "PlotUtilsConfig.hpp"
 #include <qwt_plot_zoomer.h>
+#include <qwt_text.h>
 
 class QwtRasterData;
 
